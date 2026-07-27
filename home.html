@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RKX Sorteo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>🎁 SORTEO RKX</h1>
+
+    <h2>Premio: 100 Robux</h2>
+
+    <p>Escribe tu nombre para participar:</p>
+
+    <input 
+        type="text" 
+        id="nombre" 
+        placeholder="Introduce tu nombre"
+    >
+
+    <button onclick="participar()">
+        PARTICIPAR
+    </button>
+
+
+    <h3 id="mensaje"></h3>
+
+
+</div>
+
+
+<script>
+
+function participar(){
+
+    let nombre = document.getElementById("nombre").value;
+
+
+    if(nombre === ""){
+
+        alert("Escribe tu nombre.");
+
+        return;
+
+    }
+
+
+    // Guarda la participación solo en este navegador
+    localStorage.setItem("participanteRKX", nombre);
+
+
+    document.getElementById("mensaje").innerHTML =
+    "✅ Participación enviada correctamente espere la respuesta ganadora..";
+
+
+    document.getElementById("nombre").value = "";
+
+}
+
+</script>
+
+
+</body>
+</html>
